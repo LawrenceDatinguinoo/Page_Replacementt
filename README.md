@@ -39,14 +39,11 @@ Enter page reference string (e.g. 7 0 1 2 0 3): 7 0 1 2 0 3 0 4 2 3 0 3 2
 
 The console prints the frame contents after every reference, whether it was a hit or fault, and the total hits, faults, and ratios.
 
-## Test Cases
- 
-Run each test case on all three algorithms (FIFO, LRU, Optimal) using the same input, then compare the results. The expected values below were verified by running the program.
- 
 ### Test 1: Basic example
  
-- **Frames:** `3`
-- **Reference string:** `7 0 1 2 0 3 0 4 2 3 0 3 2` (13 references)
+**Frames:** `3`  
+**Reference string:** `7 0 1 2 0 3 0 4 2 3 0 3 2` (13 references)
+ 
 | Algorithm | Faults | Hits | Hit ratio | Fault ratio |
 |-----------|--------|------|-----------|-------------|
 | FIFO      | 10     | 3    | 23.08%    | 76.92%      |
@@ -57,8 +54,9 @@ Run each test case on all three algorithms (FIFO, LRU, Optimal) using the same i
  
 ### Test 2: Belady's anomaly
  
-- **Reference string:** `1 2 3 4 1 2 5 1 2 3 4 5` (12 references)
-- Run it twice per algorithm: once with `3` frames and once with `4` frames.
+**Reference string:** `1 2 3 4 1 2 5 1 2 3 4 5` (12 references)  
+Run it twice per algorithm: once with `3` frames and once with `4` frames.
+ 
 | Algorithm | Faults (3 frames) | Faults (4 frames) | Result of adding a frame |
 |-----------|-------------------|-------------------|--------------------------|
 | FIFO      | 9                 | **10**            | Worse (Belady's anomaly) |
@@ -69,8 +67,9 @@ Run each test case on all three algorithms (FIFO, LRU, Optimal) using the same i
  
 ### Test 3: Longer reference string
  
-- **Frames:** `3`
-- **Reference string:** `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` (20 references)
+**Frames:** `3`  
+**Reference string:** `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` (20 references)
+ 
 | Algorithm | Faults | Hits | Hit ratio | Fault ratio |
 |-----------|--------|------|-----------|-------------|
 | FIFO      | 15     | 5    | 25.00%    | 75.00%      |
@@ -89,3 +88,4 @@ Run each test case on all three algorithms (FIFO, LRU, Optimal) using the same i
 | 3    | 3      | 20         | 15          | 12         | 9              |
  
 In every test, Optimal has the fewest faults. It is the theoretical benchmark: it needs knowledge of future references, so a real operating system cannot use it.
+ 
